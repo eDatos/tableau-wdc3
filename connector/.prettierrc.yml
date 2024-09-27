@@ -1,0 +1,6 @@
+trailingComma: all
+printWidth: 120
+plugins:
+  - prettier-plugin-tailwindcss
+tailwindFunctions: ["clsx", "cva", "cn"]
+tailwindConfig: "tailwind.config.ts"

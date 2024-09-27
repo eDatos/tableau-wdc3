@@ -1,0 +1,75 @@
+{
+  "edatosWdcApis": {
+    "intro": {
+      "descTableau": "Tableau es una herramienta que permite crear visualizaciones de manera muy rápida sobre cualquier conjunto de datos. Con esta herramienta podrá crear sus propios cuadros de mandos y aprovechar así la potencia que le brinda Tableau para realizar análisis sobre los datos.",
+      "descWDC": "Los Web Data Connectors de Tableau permiten conectar la herramienta con datos externos para poder obtenerlos de manera automática y muy sencilla.",
+      "listOfConnectors": "En concreto los conectores disponibles están destinados a los siguientes fines:"
+    },
+    "indicators": {
+      "title": "Indicadores",
+      "description": "Permite obtener datos de cualquier indicador y/o instancia de indicador que se publica a través de eDatos."
+    },
+    "datasets": {
+      "title": "Cubos",
+      "description": "Permite obtener datos de cualquier dataset y/o consulta que se publica a través de eDatos. De la misma manera, este conector también permite la importación de ficheros que estén publicados haciendo uso del estándar JSONStat. Para hacer uso de esta opción bastará con que se especifique la URL en la que se publica el recurso en el formato indicado."
+    },
+    "codelists": {
+      "title": "Clasificaciones",
+      "description": "Permite obtener cualquier clasificación publicada a través de eDatos. Estas clasificaciones son especialmente útiles puesto que son las utilizadas en la codificación de las variables de los datasets y las publicaciones."
+    },
+    "form": {
+      "url": "URL",
+      "selectData": "Seleccione los datos que desea obtener",
+      "datasetUrl": "URL del dataset",
+      "indicatorUrl": "URL del indicador",
+      "codelistUrl": "URL de la clasificación",
+      "indicator": "Indicador",
+      "codelist": "Clasificación",
+      "variableFamily": "Familia de variable",
+      "variable": "Variable",
+      "subject": "Tema",
+      "responseFormat": "Formato de respuesta",
+      "labeling": "Etiquetado",
+      "dataMustBeJsonStat": "Los datos deben estar en formato JSON-stat",
+      "selectDataset": "Seleccionar dataset",
+      "selectIndicator": "Seleccionar indicador",
+      "selectCodelist": "Seleccionar clasificación",
+      "mustSelectValue": "Debe seleccionar un valor",
+      "statisticalOperation": "Operación estadística",
+      "datasets": "Conjunto de datos",
+      "dataModel": "Modelo de datos",
+      "measuresAsColumns": "Visualizar las medidas como columnas",
+      "starModel": "Modelo estrella",
+      "recodeDates": "Incluir campo calculado con fecha a partir de periodos de referencia",
+      "showLabels": "Añadir las etiquetas de las dimensiones al conjunto de datos",
+      "showGranularity": "Añadir las columnas \"Granularidad geográfica\" y \"Granularidad temporal\"",
+      "recode": "Recodificar las clasificaciones",
+      "addLanguages": "Añadir todos los idiomas",
+      "getData": "Obtener datos",
+      "validation": {
+        "noCodelistsEnoughToRecode": "Debe haber más de una clasificación para poder recodificarlas",
+        "urlTooShort": "La URL es demasiado corta",
+        "responseFormat": "El formato de respuesta es obligatorio"
+      }
+    }
+  },
+  "components": {
+    "combobox": {
+      "placeholder": "Seleccione una opción",
+      "empty": "No hay datos"
+    }
+  },
+  "messages": {
+    "loading": "Cargando"
+  },
+  "lang": {
+    "es": "Español",
+    "en": "Inglés",
+    "ca": "Catalán",
+    "pt": "Portugués",
+    "ru": "Ruso",
+    "zh": "Chino",
+    "fr": "Francés",
+    "de": "Alemán"
+  }
+}

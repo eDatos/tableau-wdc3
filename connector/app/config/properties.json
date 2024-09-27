@@ -1,0 +1,73 @@
+{
+  "endpoint": {
+    "metadata": {
+      "desarrollo": "https://estadisticas.arte-consultores.com/cmetadata/v1.0/",
+      "demo": "https://demo.edatos.io/cmetadata/v1.0/",
+      "istac-pre": "https://pre-datos.canarias.es/api/estadisticas/cmetadata/v1.0/",
+      "istac-pro": "https://datos.canarias.es/api/estadisticas/cmetadata/v1.0/",
+      "ibestat-pre": "https://pre.ibestat.es/edatos/apis/cmetadata/v1.0/",
+      "ibestat-pro": "https://ibestat.es/edatos/apis/cmetadata/v1.0/",
+      "iestadis-pre": "https://pre-iestadis.edatos.io/cmetadata/v1.0/",
+      "iestadis-pro": "https://iestadis.edatos.io/cmetadata/v1.0/"
+    },
+    "operations": {
+      "metadataKey": {
+        "EXTERNAL": "metamac.statistical_operations.rest.external",
+        "INTERNAL": "metamac.statistical_operations.rest.internal"
+      },
+      "version": "v1.0"
+    },
+    "indicators": {
+      "metadataKey": "indicators.rest.external",
+      "version": "v1.0"
+    },
+    "structural-resources": {
+      "metadataKey": {
+        "EXTERNAL": "metamac.srm.rest.external",
+        "INTERNAL": "metamac.srm.rest.internal"
+      },
+      "version": "v1.0"
+    },
+    "statistical-resources": {
+      "metadataKey": {
+        "EXTERNAL": "metamac.statistical_resources.rest.external",
+        "INTERNAL": "metamac.statistical_resources.rest.internal"
+      },
+      "version": "v1.0"
+    },
+    "layout": {
+      "metadataKey": {
+        "header": {
+          "key": "metamac.app.style.header.url",
+          "parameters": {
+            "appId": "tableau-wdc3",
+            "appName": "Conector web de Tableau"
+          }
+        },
+        "footer": {
+          "key": "metamac.app.style.footer.url",
+          "parameters": {}
+        }
+      },
+      "version": "v1.0"
+    },
+    "favicon": {
+      "metadataKey": "metamac.app.style.favicon.url"
+    },
+    "complementosApps": {
+      "metadataKey": "metamac.apps.web.external.url"
+    }
+  },
+  "cookie": {
+    "metadataKey": "metamac.internationalization.cookieId"
+  },
+  "languages": {
+    "metadataKey": "metamac.edition.languages"
+  },
+  "operations": {
+    "status": {
+      "production": "PRODUCTION"
+    }
+  },
+  "installationEnvironmentType": "INTERNAL"
+}

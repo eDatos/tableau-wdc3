@@ -1,0 +1,97 @@
+{
+  "name": "tableau_wdc3",
+  "description": "Conector web de Tableau",
+  "author": "",
+  "scripts": {
+    "clean": "taco-scripts clean --verbose && rm -rf ../log",
+    "build": "npx tailwindcss -i app/globals.css -o ./app/generated/output.css && taco-scripts build --verbose --log-level debug",
+    "prod:build": "npm run build && cd .. && yes 1 | taco pack --verbose --force",
+    "start": "taco-scripts start --debug --verbose --log-level debug",
+    "dev": "npm run clearLogs && npm run build && npm run start",
+    "pack": "cd .. && taco pack --verbose --force",
+    "exec": "cd .. && taco run Desktop -V 2024.2",
+    "tableau": "npm run clean && npm run build && npm run pack && npm run exec",
+    "test": "jest --colors",
+    "test:watch": "jest --watchAll --colors"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.9.0",
+    "@radix-ui/react-checkbox": "^1.1.1",
+    "@radix-ui/react-dialog": "^1.1.1",
+    "@radix-ui/react-icons": "^1.3.0",
+    "@radix-ui/react-label": "^2.1.0",
+    "@radix-ui/react-popover": "^1.1.1",
+    "@radix-ui/react-radio-group": "^1.2.0",
+    "@radix-ui/react-select": "^2.1.1",
+    "@radix-ui/react-slot": "^1.1.0",
+    "@radix-ui/react-tabs": "^1.1.0",
+    "@radix-ui/react-tooltip": "^1.1.2",
+    "@tableau/taco-toolkit": "^2.1.0",
+    "@tanstack/react-query": "^5.45.0",
+    "buffer": "^6.0.3",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.0.0",
+    "google-protobuf": "^3.21.2",
+    "i18next": "^23.11.5",
+    "jquery": "^3.7.1",
+    "jsonstat-toolkit": "^1.4.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.52.1",
+    "react-i18next": "^14.1.2",
+    "react-router-dom": "^6.25.1",
+    "tailwind-merge": "^2.4.0",
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.4.0",
+    "@jest/globals": "^29.7.0",
+    "@tanstack/eslint-plugin-query": "^5.43.1",
+    "@types/eslint__js": "^8.42.3",
+    "@types/jquery": "^3.5.30",
+    "@types/lodash": "^4.17.5",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-prettier": "^5.1.3",
+    "eslint-plugin-promise": "^6.2.0",
+    "eslint-plugin-simple-import-sort": "^12.1.0",
+    "eslint-plugin-unused-imports": "^3.2.0",
+    "prettier": "^3.3.3",
+    "prettier-plugin-tailwindcss": "^0.6.5",
+    "tailwindcss": "^3.4.7",
+    "ts-jest": "^29.1.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^4.9.5",
+    "typescript-eslint": "^7.13.0"
+  },
+  "targets": {
+    "handlers": {
+      "includeNodeModules": true,
+      "sourceMap": false,
+      "context": "web-worker",
+      "distDir": "../dist/handlers",
+      "outputFormat": "commonjs",
+      "isLibrary": false,
+      "optimize": false
+    },
+    "app": {
+      "publicUrl": "./",
+      "distDir": "../dist/app",
+      "engines": {
+        "browsers": "Chrome 70"
+      }
+    }
+  },
+  "alias": {
+    "process": false,
+    "path": false,
+    "util": false
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "edatosWdcApis": {
+    "intro": {
+      "descTableau": "Tableau és una eina que permet crear visualitzacions de manera molt ràpida sobre qualsevol conjunt de dades. Amb aquesta eina podrà crear els seus propis quadres de comandament i aprofitar així la potència que li ofereix Tableau per realitzar anàlisis sobre les dades.",
+      "descWDC": "Els Web Data Connectors de Tableau permeten connectar l'eina amb dades externes per poder obtenir-les de manera automàtica i molt senzilla.",
+      "listOfConnectors": "En concret, els connectors disponibles estan destinats als següents fins:"
+    },
+    "indicators": {
+      "title": "Indicadors",
+      "description": "Permet obtenir dades de qualsevol indicador i/o instància d'indicador que es publica a través d'eDatos."
+    },
+    "datasets": {
+      "title": "Conjunts de dades",
+      "description": "Permet obtenir dades de qualsevol conjunt de dades i/o consulta que es publica a través d'eDatos. De la mateixa manera, aquest connector també permet la importació de fitxers que estiguin publicats fent ús de l'estàndard JSONStat. Per fer ús d'aquesta opció n'hi haurà prou amb especificar la URL en la qual es publica el recurs en el format indicat."
+    },
+    "codelists": {
+      "title": "Classificacions",
+      "description": "Permet obtenir qualsevol classificació publicada a través d'eDatos. Aquestes classificacions són especialment útils ja que són les utilitzades en la codificació de les variables dels conjunts de dades i les publicacions."
+    },
+    "form": {
+      "url": "URL",
+      "selectData": "Seleccioneu les dades que voleu obtenir",
+      "datasetUrl": "URL del conjunt de dades",
+      "indicatorUrl": "URL de l'indicador",
+      "codelistUrl": "URL de la classificació",
+      "indicator": "Indicador",
+      "codelist": "Classificació",
+      "variableFamily": "Família de variable",
+      "variable": "Variable",
+      "subject": "Tema",
+      "responseFormat": "Format de resposta",
+      "labeling": "Etiquetatge",
+      "dataMustBeJsonStat": "Les dades han d'estar en format JSON-stat",
+      "selectDataset": "Seleccionar conjunt de dades",
+      "selectIndicator": "Seleccionar indicador",
+      "selectCodelist": "Seleccionar classificació",
+      "mustSelectValue": "Heu de seleccionar un valor",
+      "statisticalOperation": "Operació estadística",
+      "datasets": "Conjunt de dades",
+      "dataModel": "Model de dades",
+      "measuresAsColumns": "Visualitzar les mesures com a columnes",
+      "starModel": "Model estrella",
+      "recodeDates": "Incloure camp calculat amb data a partir de períodes de referència",
+      "showLabels": "Afegir les etiquetes de les dimensions al conjunt de dades",
+      "showGranularity": "Afegir les columnes \"Granularitat geogràfica\" i \"Granularitat temporal\"",
+      "recode": "Recodificar les classificacions",
+      "addLanguages": "Afegir tots els idiomes",
+      "getData": "Obtenir dades",
+      "validation": {
+        "noCodelistsEnoughToRecode": "Ha d'haver-hi més d'una classificació per poder recodificar-les",
+        "urlTooShort": "La URL és massa curta",
+        "responseFormat": "El format de resposta és obligatori"
+      }
+    }
+  },
+  "components": {
+    "combobox": {
+      "placeholder": "Seleccioneu una opció",
+      "empty": "No hi ha dades"
+    }
+  },
+  "messages": {
+    "loading": "Carregant"
+  },
+  "lang": {
+    "es": "Espanyol",
+    "en": "Anglès",
+    "ca": "Català",
+    "pt": "Portuguès",
+    "ru": "Rus",
+    "zh": "Xinès",
+    "fr": "Francès",
+    "de": "Alemany"
+  }
+}

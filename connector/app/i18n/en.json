@@ -1,0 +1,75 @@
+{
+  "edatosWdcApis": {
+    "intro": {
+      "descTableau": "Tableau is a tool that allows you to create visualizations very quickly on any dataset. With this tool, you can create your own dashboards and thus take advantage of the power that Tableau offers to perform data analysis.",
+      "descWDC": "Tableau's Web Data Connectors allow the tool to connect with external data to obtain it automatically and very easily.",
+      "listOfConnectors": "Specifically, the available connectors are intended for the following purposes:"
+    },
+    "indicators": {
+      "title": "Indicators",
+      "description": "Allows you to obtain data from any indicator and/or indicator instance published through eDatos."
+    },
+    "datasets": {
+      "title": "Datasets",
+      "description": "Allows you to obtain data from any dataset and/or query published through eDatos. Similarly, this connector also allows the import of files published using the JSONStat standard. To use this option, simply specify the URL where the resource is published in the indicated format."
+    },
+    "codelists": {
+      "title": "Codelists",
+      "description": "Allows you to obtain any codelist published through eDatos. These codelists are especially useful as they are used in the coding of dataset variables and publications."
+    },
+    "form": {
+      "url": "URL",
+      "selectData": "Select the data you want to obtain",
+      "datasetUrl": "Dataset URL",
+      "indicatorUrl": "Indicator URL",
+      "codelistUrl": "Codelist URL",
+      "indicator": "Indicator",
+      "codelist": "Codelist",
+      "variableFamily": "Variable family",
+      "variable": "Variable",
+      "subject": "Subject",
+      "responseFormat": "Response format",
+      "labeling": "Labeling",
+      "dataMustBeJsonStat": "Data must be in JSON-stat format",
+      "selectDataset": "Select dataset",
+      "selectIndicator": "Select indicator",
+      "selectCodelist": "Select codelist",
+      "mustSelectValue": "You must select a value",
+      "statisticalOperation": "Statistical operation",
+      "datasets": "Datasets",
+      "dataModel": "Data model",
+      "measuresAsColumns": "Display measures as columns",
+      "starModel": "Star model",
+      "recodeDates": "Include calculated field with date from reference periods",
+      "showLabels": "Add dimension labels to the dataset",
+      "showGranularity": "Add \"Geographic granularity\" and \"Temporal granularity\" columns",
+      "recode": "Recode codelist",
+      "addLanguages": "Add all languages",
+      "getData": "Get data",
+      "validation": {
+        "noCodelistsEnoughToRecode": "There must be more than one codelist to be able to recode them",
+        "urlTooShort": "The URL is too short",
+        "responseFormat": "Response format is required"
+      }
+    }
+  },
+  "components": {
+    "combobox": {
+      "placeholder": "Select an option",
+      "empty": "No data"
+    }
+  },
+  "messages": {
+    "loading": "Loading"
+  },
+  "lang": {
+    "es": "Spanish",
+    "en": "English",
+    "ca": "Catalan",
+    "pt": "Portuguese",
+    "ru": "Russian",
+    "zh": "Chinese",
+    "fr": "French",
+    "de": "German"
+  }
+}
