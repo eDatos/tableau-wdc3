@@ -32,7 +32,7 @@
 
     <properties>
         <frontend-maven-plugin.version>1.15.0</frontend-maven-plugin.version>
-        <node.version>v18.17.0</node.version>
+        <node.version>v18.18.0</node.version>
     </properties>
 
     <build>
