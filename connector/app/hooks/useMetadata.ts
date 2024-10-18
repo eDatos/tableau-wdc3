@@ -7,8 +7,6 @@ import { InstituteContext } from "@app/InstituteContext";
 
 export type MetadataResult = UseQueryResult<string, Error>;
 
-const metadataStore: Record<string, string> = {};
-
 function getProperties(): typeof properties {
   return properties;
 }
@@ -23,10 +21,6 @@ export function useMetadata(
     queryKey: [metadataKey, queryParameters, institute],
     queryFn: async () => {
       try {
-        if (metadataStore[metadataKey + queryParameters + institute] != null) {
-          return metadataStore[metadataKey + queryParameters + institute];
-        }
-
         const properties = getProperties();
         const metadataEndpoint = properties.endpoint.metadata[institute];
         const url = new URL(`properties/${metadataKey}.json`, metadataEndpoint);
@@ -34,7 +28,6 @@ export function useMetadata(
         const res = await CONNECTION.get(url.toString(), { bypassCorsPolicy: true });
         const json = res.body;
 
-        metadataStore[metadataKey + queryParameters + institute] = json.value;
         let queryUrl = json.value;
         if (queryParameters && Object.keys(queryParameters).length > 0) {
           queryUrl += "?" + new URLSearchParams(queryParameters).toString();
