@@ -41,12 +41,15 @@ export function useMetadata(
   });
 }
 
-export function useHeaderUrl(): MetadataResult {
+export function useHeaderUrl(i18nAppName: string): MetadataResult {
   const properties = getProperties();
-  return useMetadata(
-    properties.endpoint.layout.metadataKey.header.key,
-    properties.endpoint.layout.metadataKey.header.parameters,
-  );
+
+  const parameters = {
+    ...properties.endpoint.layout.metadataKey.header.parameters,
+    appName: i18nAppName ?? properties.endpoint.layout.metadataKey.header.parameters.appName,
+  };
+
+  return useMetadata(properties.endpoint.layout.metadataKey.header.key, parameters);
 }
 
 export function useFooterUrl(): MetadataResult {
@@ -75,4 +78,9 @@ export function useSrmExternalUrl(): MetadataResult {
 export function useIndicatorsExternalUrl(): MetadataResult {
   const properties = getProperties();
   return useMetadata(properties.endpoint.indicators.metadataKey);
+}
+
+export function useI18nCookieId(): MetadataResult {
+  const properties = getProperties();
+  return useMetadata(properties.cookie.metadataKey);
 }

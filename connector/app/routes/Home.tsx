@@ -6,21 +6,30 @@ import { InstituteSelector } from "@app/components/InstituteSelector";
 import { Alert, AlertDescription } from "@app/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@app/components/ui/tabs";
 import { CONNECTION } from "@app/connector";
-import { useFooterUrl, useHeaderUrl } from "@app/hooks/useMetadata";
+import { useFooterUrl, useHeaderUrl, useI18nCookieId } from "@app/hooks/useMetadata";
 import Codelists from "@app/routes/EdatosWdc/Codelists";
 import Datasets from "@app/routes/EdatosWdc/Datasets";
 import Indicators from "@app/routes/EdatosWdc/Indicators";
 
+function updateLangCookieValue(i18nCookieId: string | undefined, lang: string) {
+  // The selector takes the value from the cookie to show selected language after reload
+  document.cookie = i18nCookieId + "=" + lang + "; Path=/; Max-Age=31536000";
+}
+
 const Home = (): React.JSX.Element => {
+  const isLangInit = React.useRef<boolean>(false);
+
   const { t, i18n } = useTranslation();
+  const { data: i18nCookieId } = useI18nCookieId();
 
   function updateLang(lang: string) {
     i18n.changeLanguage(lang).then(() => {
       console.log(`lang changed to ${lang}`);
     });
+    updateLangCookieValue(i18nCookieId, lang);
   }
 
-  const { data: headerUrl } = useHeaderUrl();
+  const { data: headerUrl } = useHeaderUrl(t("general.appName"));
   const {
     data: executionEnded,
     isSuccess,
@@ -32,7 +41,10 @@ const Home = (): React.JSX.Element => {
       const header = document.querySelector("header");
       if (header) {
         header.replaceChildren(document.createRange().createContextualFragment(response.text));
-        updateLang(Edatos.i18n.getDefaultLanguage());
+        if (!isLangInit.current) {
+          updateLang(Edatos.i18n.getDefaultLanguage());
+          isLangInit.current = true;
+        }
 
         // language change is controlled manually by this event, since
         // centralization doesn't work in this version of the WDC and
@@ -46,7 +58,7 @@ const Home = (): React.JSX.Element => {
       }
       return true;
     },
-    enabled: !!headerUrl,
+    enabled: !!headerUrl && !!i18nCookieId,
   });
 
   const { data: footerUrl } = useFooterUrl();
