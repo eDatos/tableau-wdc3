@@ -7,9 +7,8 @@ import {
   DataTable,
   DataType,
   ParseOptions,
-  Parser,
-} from '@tableau/taco-toolkit/handlers'
-import JSONstat, { JsonStatDataset, JsonStatExtensionDimensionObject, Value } from "jsonstat-toolkit";
+  Parser, } from '@tableau/taco-toolkit/handlers'
+import JSONstat, { JsonStatDataset, Value } from "jsonstat-toolkit";
 
 import { DatasetFetcherResult, DatasetProcessingOptions } from "@handlers/types/handlers";
 import { ISTAC_TIME_GRANULARITY_CODE } from "@handlers/utils/edatos";
@@ -284,8 +283,7 @@ export default class DatasetParser extends Parser<DatasetFetcherResult> {
 
     const headers: ColumnHeader[] = [];
     for (const dimensionId of dataset.role.time) {
-      const temporalDimensionExtension = dataset.extension.dimension[dimensionId];
-      const containsTime = this.temporalGranularityContainsTime(temporalDimensionExtension);
+      const containsTime = this.temporalGranularityContainsTime(dimensionId, dataset);
       headers.push({
         id: dimensionId + RECODED_ID_SUFFIX,
         alias: dataset.Dimension(dimensionId)?.label + RECODED_ALIAS_SUFFIX,
@@ -297,13 +295,16 @@ export default class DatasetParser extends Parser<DatasetFetcherResult> {
     return headers;
   }
 
-  private temporalGranularityContainsTime(dimensionExtension: JsonStatExtensionDimensionObject): boolean | null {
-    if ("temporalGranularity" in dimensionExtension) {
-      return Object.values(dimensionExtension.temporalGranularity).some(
+  private temporalGranularityContainsTime(temporalDimensionId: string, dataset: JsonStatDataset): boolean | undefined {
+    const temporalDimensionExtension = dataset.extension.dimension[temporalDimensionId];
+    if (temporalDimensionExtension && "temporalGranularity" in temporalDimensionExtension) {
+      return Object.values(temporalDimensionExtension.temporalGranularity).some(
         (value) => ISTAC_TIME_GRANULARITY_CODE[value] >= ISTAC_TIME_GRANULARITY_CODE.HOURLY,
       );
+    } else {
+      // temporal attribute, no granularity metadata available. Determination of time must be done by analysing data manually
+      return dataset.Dimension(temporalDimensionId)?.id.some((categoryId) => this.hasTime(categoryId));
     }
-    return null;
   }
 
   private getRecodeDatesRows(dataset: JsonStatDataset, rows: DataRow[]): DataRow[] {
@@ -320,5 +321,9 @@ export default class DatasetParser extends Parser<DatasetFetcherResult> {
     }
 
     return rows;
+  }
+
+  private hasTime(categoryId: string): boolean | undefined {
+    return categoryId.includes("T");
   }
 }
