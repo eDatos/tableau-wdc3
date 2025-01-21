@@ -1,4 +1,7 @@
 {
+  "general": {
+    "appName": "Connector de dades web de Tableau"
+  },
   "edatosWdcApis": {
     "intro": {
       "descTableau": "Tableau és una eina que permet crear visualitzacions de manera molt ràpida sobre qualsevol conjunt de dades. Amb aquesta eina podrà crear els seus propis quadres de comandament i aprofitar així la potència que li ofereix Tableau per realitzar anàlisis sobre les dades.",

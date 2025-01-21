@@ -41,7 +41,8 @@
           "key": "metamac.app.style.header.url",
           "parameters": {
             "appId": "tableau-wdc3",
-            "appName": "Conector web de Tableau"
+            "appName": "Conector web de Tableau",
+            "disableAuthentication": "true"
           }
         },
         "footer": {
