@@ -1,4 +1,5 @@
 declare module "jsonstat-toolkit" {
+  import { ISTAC_TIME_GRANULARITY_CODE } from "@handlers/utils/edatos";
   /**
    * Creates a jsonstat instance from an external input in the JSON-stat format.
    *
@@ -804,9 +805,30 @@ declare module "jsonstat-toolkit" {
           };
     }[];
   }
-  interface JsonStatExtensionSchema {
-    [k: string]: unknown;
+
+  export interface JsonStatExtensionSchema {
+    datasetId: string;
+    datasetUrn: string;
+    lang: string;
+    survey: string | null;
+    publishers: string | null;
+    dataProviders: string | null;
+    dataProvidersAnnotations: string | null;
+    dimension: JsonStatExtensionDimension;
   }
+
+  export interface JsonStatExtensionDimension {
+    [dimensionId: string]: JsonStatExtensionDimensionObject;
+  }
+
+  export type JsonStatExtensionDimensionObject =
+    | {
+        temporalGranularity: { [dimValueId: string]: keyof typeof ISTAC_TIME_GRANULARITY_CODE };
+      }
+    | {
+        geographicGranularity: { [dimValueId: string]: string };
+      };
+
   interface JsonStatCategorySchema {
     index?:
       | string[]

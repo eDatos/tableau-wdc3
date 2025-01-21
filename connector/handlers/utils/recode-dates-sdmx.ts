@@ -215,14 +215,16 @@ function calculateReportingPeriod(time: string): string | null {
 
 /**
  * DATETIME
- * 2013-07-24T13:21:52.519+01:00
- * 2013-07-24
+ * 2013-07-24T13:21:52.519+01:00 > 2013-07-24 13:21:52.519
+ * 2013-07-24 > 24-07-2013
+ * https://help.tableau.com/current/api/webdataconnector/en-us/docs/wdc_ref_date_formats.html
  */
-function calculateDateTime(time: string): string {
-  if (time.indexOf("T") != -1) {
-    time = time.split("T")[0];
+function calculateDateTime(maybeDatetime: string): string | null {
+  if (maybeDatetime.indexOf("T") != -1) {
+    const [date, time] = maybeDatetime.split("T");
+    return date + " " + time.split("+")[0];
   }
-  const date = time.split("-");
+  const date = maybeDatetime.split("-");
   return date[2] + "-" + date[1] + "-" + date[0];
 }
 
