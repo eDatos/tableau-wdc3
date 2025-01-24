@@ -7,16 +7,18 @@ import {
   DataTable,
   DataType,
   ParseOptions,
-  Parser,
-} from '@tableau/taco-toolkit/handlers'
-import JSONstat, { type JsonStatDataset, Value } from "jsonstat-toolkit";
+  Parser, } from '@tableau/taco-toolkit/handlers'
+import JSONstat, { JsonStatDataset, Value } from "jsonstat-toolkit";
 
 import { DatasetFetcherResult, DatasetProcessingOptions } from "@handlers/types/handlers";
+import { ISTAC_TIME_GRANULARITY_CODE } from "@handlers/utils/edatos";
 import { calculateDateSdmx } from "@handlers/utils/recode-dates-sdmx";
 
 export const OBS_HEADER_ID = "OBSERVACIONES";
 const LABEL_ALIAS_SUFFIX = " (etiqueta)";
 const LABEL_ID_SUFFIX = "_LABEL";
+const RECODED_ALIAS_SUFFIX = " (recalculado)";
+const RECODED_ID_SUFFIX = "_RECODED";
 
 export default class DatasetParser extends Parser<DatasetFetcherResult> {
   parse(fetcherResult: DatasetFetcherResult, parseOptions: ParseOptions): DataContainer {
@@ -55,7 +57,7 @@ export default class DatasetParser extends Parser<DatasetFetcherResult> {
     }
 
     if (dataProcessingOptions.recodeDates) {
-      headers.push(this.getRecodeDatesHeader());
+      headers.push(...this.getRecodeDatesHeader(dataset));
     }
 
     return headers;
@@ -274,13 +276,35 @@ export default class DatasetParser extends Parser<DatasetFetcherResult> {
     return index < 10 ? `0${index}` : index.toString();
   }
 
-  private getRecodeDatesHeader(): ColumnHeader {
-    return {
-      id: "RECODED_DATE",
-      alias: "Periodo recalculado",
-      columnRole: ColumnRole.Dimension,
-      dataType: DataType.Date,
-    };
+  private getRecodeDatesHeader(dataset: JsonStatDataset): ColumnHeader[] {
+    if (!dataset.role?.time) {
+      throw new Error("dataset has no time dimension");
+    }
+
+    const headers: ColumnHeader[] = [];
+    for (const dimensionId of dataset.role.time) {
+      const containsTime = this.temporalGranularityContainsTime(dimensionId, dataset);
+      headers.push({
+        id: dimensionId + RECODED_ID_SUFFIX,
+        alias: dataset.Dimension(dimensionId)?.label + RECODED_ALIAS_SUFFIX,
+        columnRole: ColumnRole.Dimension,
+        dataType: containsTime ? DataType.Datetime : DataType.Date,
+      });
+    }
+
+    return headers;
+  }
+
+  private temporalGranularityContainsTime(temporalDimensionId: string, dataset: JsonStatDataset): boolean | undefined {
+    const temporalDimensionExtension = dataset.extension.dimension[temporalDimensionId];
+    if (temporalDimensionExtension && "temporalGranularity" in temporalDimensionExtension) {
+      return Object.values(temporalDimensionExtension.temporalGranularity).some(
+        (value) => ISTAC_TIME_GRANULARITY_CODE[value] >= ISTAC_TIME_GRANULARITY_CODE.HOURLY,
+      );
+    } else {
+      // temporal attribute, no granularity metadata available. Determination of time must be done by analysing data manually
+      return dataset.Dimension(temporalDimensionId)?.id.some((categoryId) => this.hasTime(categoryId));
+    }
   }
 
   private getRecodeDatesRows(dataset: JsonStatDataset, rows: DataRow[]): DataRow[] {
@@ -288,14 +312,18 @@ export default class DatasetParser extends Parser<DatasetFetcherResult> {
       throw new Error("dataset has no time dimension");
     }
 
-    const temporalDimIds = dataset.role.time;
-    for (const row of rows) {
-      for (const temporalDimId of temporalDimIds) {
-        const temporalValue = row[temporalDimId];
-        row["RECODED_DATE"] = calculateDateSdmx(temporalValue);
+    const temporalDimensionIds = dataset.role.time;
+    for (const temporalDimensionId of temporalDimensionIds) {
+      for (const row of rows) {
+        const temporalValue = row[temporalDimensionId];
+        row[temporalDimensionId + RECODED_ID_SUFFIX] = calculateDateSdmx(temporalValue);
       }
     }
 
     return rows;
+  }
+
+  private hasTime(categoryId: string): boolean | undefined {
+    return categoryId.includes("T");
   }
 }

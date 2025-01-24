@@ -1,4 +1,7 @@
 {
+  "general": {
+    "appName": "Tableau Web Data Connector"
+  },
   "edatosWdcApis": {
     "intro": {
       "descTableau": "Tableau is a tool that allows you to create visualizations very quickly on any dataset. With this tool, you can create your own dashboards and thus take advantage of the power that Tableau offers to perform data analysis.",

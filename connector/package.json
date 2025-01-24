@@ -7,7 +7,7 @@
     "build": "npx tailwindcss -i app/globals.css -o ./app/generated/output.css && taco-scripts build --verbose --log-level debug",
     "prod:build": "npm run build && cd .. && yes 1 | taco pack --verbose --force",
     "start": "taco-scripts start --debug --verbose --log-level debug",
-    "dev": "npm run clearLogs && npm run build && npm run start",
+    "dev": "npm run clean && npm run build && npm run start",
     "pack": "cd .. && taco pack --verbose --force",
     "exec": "cd .. && taco run Desktop -V 2024.2",
     "tableau": "npm run clean && npm run build && npm run pack && npm run exec",
