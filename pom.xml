@@ -38,6 +38,27 @@
 
     <build>
         <plugins>
+            <!--Add properties-maven-plugin to load environment variables-->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>properties-maven-plugin</artifactId>
+                <version>1.2.1</version>
+                <executions>
+                    <execution>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>read-project-properties</goal>
+                        </goals>
+                        <configuration>
+                            <useDefaultValues>true</useDefaultValues>
+                            <files>
+                                <file>${project.basedir}/application.properties</file>
+                            </files>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
             <plugin>
                 <groupId>com.github.eirslett</groupId>
                 <artifactId>frontend-maven-plugin</artifactId>
@@ -94,6 +115,7 @@
                             <directory>.</directory>
                             <includes>
                                 <include>*.taco</include>
+                                <include>*.cer</include>
                                 <include>manifest.xml</include>
                                 <include>connection-metadata.xml</include>
                                 <include>connection-fields.xml</include>
@@ -104,19 +126,120 @@
                     </filesets>
                 </configuration>
             </plugin>
+
+            <!-- Generate the certificate and TACO file -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.4.1</version>
+                <executions>
+                    <!-- Export certificate -->
+                    <execution>
+                        <id>export-certificate</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>keytool</executable>
+                            <arguments>
+                                <argument>-exportcert</argument>
+                                <argument>-alias</argument>
+                                <argument>${TABLEAU_PRIVKEY_ID}</argument>
+                                <argument>-keystore</argument>
+                                <argument>${TABLEAU_KEYSTORE_PATH}</argument>
+                                <argument>-storepass</argument>
+                                <argument>${TABLEAU_KEYSTORE_PASS}</argument>
+                                <argument>-file</argument>
+                                <argument>${project.basedir}/tableau-wdc3.cer</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+
+                    <!-- Sign TACO file -->
+                    <execution>
+                        <id>sign-taco</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>jarsigner</executable>
+                            <arguments>
+                                <argument>*.taco</argument>
+                                <argument>${TABLEAU_PRIVKEY_ID}</argument>
+                                <argument>-keypass</argument>
+                                <argument>${TABLEAU_PRIVKEY_PASS}</argument>
+                                <argument>-keystore</argument>
+                                <argument>${TABLEAU_KEYSTORE_PATH}</argument>
+                                <argument>-storepass</argument>
+                                <argument>${TABLEAU_KEYSTORE_PASS}</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+
+                    <!-- Rename TACO file -->
+                    <execution>
+                        <id>rename-taco</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>mv</executable>
+                            <arguments>
+                                <argument>*.taco</argument>
+                                <argument>edatos-wdc3.taco</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Copy resources to the target directory -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>default-resources</id>
+                        <phase>none</phase> <!-- Disable default execution to prevent running it two times -->
+                    </execution>
+                    <execution>
+                        <id>copy-resources</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>resources</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <resources>
+                        <resource>
+                            <directory>${project.basedir}</directory>
+                            <includes>
+                                <include>*.taco</include>
+                                <include>*.cer</include>
+                            </includes>
+                            <filtering>false</filtering>
+                        </resource>
+                    </resources>
+                </configuration>
+            </plugin>
         </plugins>
-	<pluginManagement>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-release-plugin</artifactId>
-				<version>2.5.3</version>
-				<configuration>
-					<useReleaseProfile>false</useReleaseProfile>
-					<tagNameFormat>${maven.build.timestamp}-v@{project.version}</tagNameFormat>
-				</configuration>
-			</plugin>
-		</plugins>
-	</pluginManagement>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-release-plugin</artifactId>
+                    <version>2.5.3</version>
+                    <configuration>
+                        <useReleaseProfile>false</useReleaseProfile>
+                        <tagNameFormat>${maven.build.timestamp}-v@{project.version}</tagNameFormat>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
     </build>
 </project>

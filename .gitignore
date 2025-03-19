@@ -15,6 +15,9 @@ manifest.xml
 *.taco
 tmp
 
+# other
+*.cer
+
 # tailwind
 connector/app/generated
 
