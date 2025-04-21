@@ -164,7 +164,7 @@
                         <configuration>
                             <executable>jarsigner</executable>
                             <arguments>
-                                <argument>*.taco</argument>
+                                <argument>${project.basedir}/${taco.filename}.taco</argument>
                                 <argument>${TABLEAU_PRIVKEY_ID}</argument>
                                 <argument>-keypass</argument>
                                 <argument>${TABLEAU_PRIVKEY_PASS}</argument>
@@ -192,7 +192,7 @@
                                 <argument>${TABLEAU_KEYSTORE_PATH}</argument>
                                 <argument>-storepass</argument>
                                 <argument>${TABLEAU_KEYSTORE_PASS}</argument>
-                                <argument>*.taco</argument>
+                                <argument>${project.basedir}/${taco.filename}.taco</argument>
                             </arguments>
                         </configuration>
                     </execution>
@@ -226,7 +226,6 @@
                     </execution>
                 </executions>
                 <configuration>
-
                     <scripts>
                         <script><![CDATA[
                             import groovy.json.*
@@ -236,9 +235,9 @@
 
                             def version = "${project.version}"
                             if (version.contains("-SNAPSHOT")) {
-                                def timestamp = System.currentTimeMillis()
                                 version = version.replace("-SNAPSHOT", "")
                             }
+                            project.properties.setProperty('taco.filename', json.name + "-" + version)
 
                             json.version = version
 
