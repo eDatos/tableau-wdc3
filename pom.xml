@@ -37,6 +37,17 @@
     </properties>
 
     <build>
+        <resources>
+            <resource>
+                <directory>${project.basedir}</directory>
+                <includes>
+                    <include>*.taco</include>
+                    <include>*.cer</include>
+                </includes>
+                <filtering>false</filtering>
+            </resource>
+        </resources>
+
         <plugins>
             <plugin>
                 <groupId>com.github.eirslett</groupId>
@@ -115,7 +126,7 @@
                     <!-- Export certificate -->
                     <execution>
                         <id>export-certificate</id>
-                        <phase>prepare-package</phase>
+                        <phase>generate-resources</phase>
                         <goals>
                             <goal>exec</goal>
                         </goals>
@@ -138,7 +149,7 @@
                     <!-- Sign TACO file -->
                     <execution>
                         <id>sign-taco</id>
-                        <phase>prepare-package</phase>
+                        <phase>generate-resources</phase>
                         <goals>
                             <goal>exec</goal>
                         </goals>
@@ -160,7 +171,7 @@
                     <!-- Verify TACO file signature -->
                     <execution>
                         <id>verify-taco</id>
-                        <phase>prepare-package</phase>
+                        <phase>generate-resources</phase>
                         <goals>
                             <goal>exec</goal>
                         </goals>
@@ -178,38 +189,6 @@
                         </configuration>
                     </execution>
                 </executions>
-            </plugin>
-
-            <!-- Copy resources to the target directory -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-resources-plugin</artifactId>
-                <version>3.2.0</version>
-                <executions>
-                    <execution>
-                        <id>default-resources</id>
-                        <phase>none</phase> <!-- Disable default execution to prevent running it two times -->
-                    </execution>
-                    <execution>
-                        <id>copy-resources</id>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>resources</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <resources>
-                        <resource>
-                            <directory>${project.basedir}</directory>
-                            <includes>
-                                <include>*.taco</include>
-                                <include>*.cer</include>
-                            </includes>
-                            <filtering>false</filtering>
-                        </resource>
-                    </resources>
-                </configuration>
             </plugin>
         </plugins>
 
@@ -235,7 +214,7 @@
                 <activeByDefault>true</activeByDefault>
             </activation>
             <properties>
-                <TABLEAU_KEYSTORE_PATH>./tableau.jks</TABLEAU_KEYSTORE_PATH>
+                <TABLEAU_KEYSTORE_PATH>${project.basedir}/tableau.jks</TABLEAU_KEYSTORE_PATH>
                 <TABLEAU_KEYSTORE_PASS>changeit</TABLEAU_KEYSTORE_PASS>
                 <TABLEAU_PRIVKEY_ID>test</TABLEAU_PRIVKEY_ID>
                 <TABLEAU_PRIVKEY_PASS>changeit</TABLEAU_PRIVKEY_PASS>
