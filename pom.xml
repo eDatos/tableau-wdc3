@@ -4,7 +4,7 @@
 
     <groupId>es.gobcan.istac.tableau</groupId>
     <artifactId>tableau-wdc3</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
 
     <name>TABLEAU WDC V3</name>
@@ -38,27 +38,6 @@
 
     <build>
         <plugins>
-            <!--Add properties-maven-plugin to load environment variables-->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>properties-maven-plugin</artifactId>
-                <version>1.2.1</version>
-                <executions>
-                    <execution>
-                        <phase>initialize</phase>
-                        <goals>
-                            <goal>read-project-properties</goal>
-                        </goals>
-                        <configuration>
-                            <useDefaultValues>true</useDefaultValues>
-                            <files>
-                                <file>${project.basedir}/application.properties</file>
-                            </files>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
             <plugin>
                 <groupId>com.github.eirslett</groupId>
                 <artifactId>frontend-maven-plugin</artifactId>
@@ -178,18 +157,23 @@
                         </configuration>
                     </execution>
 
-                    <!-- Rename TACO file -->
+                    <!-- Verify TACO file signature -->
                     <execution>
-                        <id>rename-taco</id>
+                        <id>verify-taco</id>
                         <phase>prepare-package</phase>
                         <goals>
                             <goal>exec</goal>
                         </goals>
                         <configuration>
-                            <executable>mv</executable>
+                            <executable>jarsigner</executable>
                             <arguments>
+                                <argument>-verify</argument>
+                                <argument>-verbose</argument>
+                                <argument>-keystore</argument>
+                                <argument>${TABLEAU_KEYSTORE_PATH}</argument>
+                                <argument>-storepass</argument>
+                                <argument>${TABLEAU_KEYSTORE_PASS}</argument>
                                 <argument>*.taco</argument>
-                                <argument>edatos-wdc3.taco</argument>
                             </arguments>
                         </configuration>
                     </execution>
@@ -228,6 +212,7 @@
                 </configuration>
             </plugin>
         </plugins>
+
         <pluginManagement>
             <plugins>
                 <plugin>
@@ -242,4 +227,74 @@
             </plugins>
         </pluginManagement>
     </build>
+
+    <profiles>
+        <profile>
+            <id>dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <TABLEAU_KEYSTORE_PATH>./tableau.jks</TABLEAU_KEYSTORE_PATH>
+                <TABLEAU_KEYSTORE_PASS>changeit</TABLEAU_KEYSTORE_PASS>
+                <TABLEAU_PRIVKEY_ID>test</TABLEAU_PRIVKEY_ID>
+                <TABLEAU_PRIVKEY_PASS>changeit</TABLEAU_PRIVKEY_PASS>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>env</id>
+            <properties>
+                <TABLEAU_KEYSTORE_PATH>${env.TABLEAU_KEYSTORE_PATH}</TABLEAU_KEYSTORE_PATH>
+                <TABLEAU_KEYSTORE_PASS>${env.TABLEAU_KEYSTORE_PASS}</TABLEAU_KEYSTORE_PASS>
+                <TABLEAU_PRIVKEY_ID>${env.TABLEAU_PRIVKEY_ID}</TABLEAU_PRIVKEY_ID>
+                <TABLEAU_PRIVKEY_PASS>${env.TABLEAU_PRIVKEY_PASS}</TABLEAU_PRIVKEY_PASS>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.gmavenplus</groupId>
+                        <artifactId>gmavenplus-plugin</artifactId>
+                        <version>4.1.1</version>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.apache.groovy</groupId>
+                                <artifactId>groovy</artifactId>
+                                <version>4.0.15</version>
+                                <scope>runtime</scope>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.codehaus.groovy</groupId>
+                                <artifactId>groovy-json</artifactId>
+                                <version>3.0.24</version>
+                            </dependency>
+                        </dependencies>
+                        <executions>
+                            <execution>
+                                <id>update-connector-json</id>
+                                <phase>initialize</phase>
+                                <goals>
+                                    <goal>execute</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <scripts>
+                                <script><![CDATA[
+                                    import groovy.json.*
+
+                                    def file = new File("connector/connector.json")
+                                    def json = new JsonSlurper().parse(file)
+
+                                    json.version = "${project.version}"
+
+                                    file.text = JsonOutput.prettyPrint(JsonOutput.toJson(json))
+                                    ]]></script>
+                            </scripts>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
