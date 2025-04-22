@@ -199,6 +199,29 @@
                 </executions>
             </plugin>
 
+            <!--Rename TACO file to the name that is used in the download URL-->
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>rename-taco-file</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <move file="${project.basedir}/${taco.filename}.taco"
+                                      tofile="${project.basedir}/edatos-wdc3.taco"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!--Does two things: updates connector.json with project.version and
+            sets the property taco.filename-->
             <plugin>
                 <groupId>org.codehaus.gmavenplus</groupId>
                 <artifactId>gmavenplus-plugin</artifactId>
