@@ -1,38 +1,54 @@
 {
-  "name": "wdc3",
-  "displayName": "Conector web de eDatos",
-  "version": "0.0.1",
-  "tableau-version": {
-    "min": "2024.1"
-  },
-  "vendor": {
-    "name": "ISTAC",
-    "support-link": "https://www.gobiernodecanarias.org/istac/",
-    "email": "consultas.istac@gobiernodecanarias.org"
-  },
-  "permission": {
-    "api": {
-      "https://estadisticas.arte-consultores.com/*": ["GET"],
-      "https://demo.edatos.io/*": ["GET"],
-
-      "https://pre-datos.canarias.es/*": ["GET"],
-      "https://datos.canarias.es/*": ["GET"],
-
-      "https://www3-pre.gobiernodecanarias.net/*": ["GET"],
-      "https://www3.gobiernodecanarias.org/*": ["GET"],
-
-      "https://pre.ibestat.es/edatos/*": ["GET"],
-      "https://ibestat.es/edatos/*": ["GET"],
-
-      "https://pre-iestadis.edatos.io/*": ["GET"],
-      "https://iestadis.edatos.io/*": ["GET"]
+    "name": "wdc3",
+    "displayName": "Conector web de eDatos",
+    "version": "1.0.1",
+    "tableau-version": {
+        "min": "2024.1"
+    },
+    "vendor": {
+        "name": "ISTAC",
+        "support-link": "https://www.gobiernodecanarias.org/istac/",
+        "email": "consultas.istac@gobiernodecanarias.org"
+    },
+    "permission": {
+        "api": {
+            "https://estadisticas.arte-consultores.com/*": [
+                "GET"
+            ],
+            "https://demo.edatos.io/*": [
+                "GET"
+            ],
+            "https://pre-datos.canarias.es/*": [
+                "GET"
+            ],
+            "https://datos.canarias.es/*": [
+                "GET"
+            ],
+            "https://www3-pre.gobiernodecanarias.net/*": [
+                "GET"
+            ],
+            "https://www3.gobiernodecanarias.org/*": [
+                "GET"
+            ],
+            "https://pre.ibestat.es/edatos/*": [
+                "GET"
+            ],
+            "https://ibestat.es/edatos/*": [
+                "GET"
+            ],
+            "https://pre-iestadis.edatos.io/*": [
+                "GET"
+            ],
+            "https://iestadis.edatos.io/*": [
+                "GET"
+            ]
+        }
+    },
+    "auth": {
+        "type": "none"
+    },
+    "window": {
+        "height": 1100,
+        "width": 1200
     }
-  },
-  "auth": {
-    "type": "none"
-  },
-  "window": {
-    "height": 1100,
-    "width": 1200
-  }
 }
