@@ -48,7 +48,7 @@ function Get-LatestTableauInstallation {
         throw "No se encontró la carpeta base de Tableau en: $tableauBasePath"
     }
 
-    $tableauDirs = Get-ChildItem -Path $tableauBasePath -Directory | Where-Object { $_.Name -like "Tableau*" }
+    $tableauDirs = Get-ChildItem -Path $tableauBasePath -Directory | Where-Object { $_.Name -like "Tableau*" -and $_.Name -notlike "*Public*" }
 
     if ($tableauDirs.Count -eq 0) {
         throw "No se encontraron instalaciones de Tableau Desktop"
