@@ -26,12 +26,8 @@ function Request-Administrator {
         $arguments = "-NoExit -File `"$($MyInvocation.ScriptName)`""
 
         # Preservar parámetros al relanzar con permisos elevados
-        if ($CertificateUrl -ne "https://estadisticas.arte-consultores.com/tableau-wdc3/tableau-wdc3.cer") {
-            $arguments += " -CertificateUrl `"$CertificateUrl`""
-        }
-        if ($ConnectorUrl -ne "https://estadisticas.arte-consultores.com/tableau-wdc3/edatos-wdc3.taco") {
-            $arguments += " -ConnectorUrl `"$ConnectorUrl`""
-        }
+        $arguments += " -CertificateUrl `"$CertificateUrl`""
+        $arguments += " -ConnectorUrl `"$ConnectorUrl`""
 
         Start-Process PowerShell -Verb RunAs -ArgumentList $arguments
         exit
