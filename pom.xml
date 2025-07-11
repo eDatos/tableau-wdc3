@@ -54,6 +54,14 @@
                 </includes>
                 <filtering>false</filtering>
             </resource>
+            <resource>
+                <directory>${project.basedir}/connector</directory>
+                <includes>
+                    <include>install_tableau_wdc3.ps1</include>
+                </includes>
+                <targetPath>.</targetPath>
+                <filtering>false</filtering>
+            </resource>
         </resources>
 
         <plugins>
