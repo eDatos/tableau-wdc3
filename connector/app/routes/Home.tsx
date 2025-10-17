@@ -18,7 +18,6 @@ function updateLangCookieValue(i18nCookieId: string | undefined, lang: string) {
 
 const Home = (): React.JSX.Element => {
   const isLangInit = React.useRef<boolean>(false);
-
   const { t, i18n } = useTranslation();
   const { data: i18nCookieId } = useI18nCookieId();
 

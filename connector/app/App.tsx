@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { getApiKey } from "@app/hooks/useMetadata";
 import { DEFAULT_INSTITUTE, Institute, InstituteContext } from "@app/InstituteContext";
 import Home from "@app/routes/Home";
+import InstituteLanding from "@app/routes/InstituteLanding";
 
 function createApiKeyHeaderInterceptor(apiKey?: string) {
   type FetchType = typeof window.fetch;
@@ -44,6 +45,10 @@ export default function App(): React.ReactElement {
   const router = createMemoryRouter([
     {
       path: "/",
+      element: <InstituteLanding />,
+    },
+    {
+      path: "/home",
       element: <Home />,
     },
   ]);

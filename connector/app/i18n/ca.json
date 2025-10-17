@@ -74,5 +74,11 @@
     "zh": "Xinès",
     "fr": "Francès",
     "de": "Alemany"
+  },
+  "selectInstitute": {
+    "title": "Selecciona el teu institut",
+    "istac": "Canàries",
+    "ibestat": "Illes Balears",
+    "iestadis": "Comunitat de Madrid"
   }
 }
