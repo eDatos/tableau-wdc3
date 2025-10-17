@@ -84,3 +84,7 @@ export function useI18nCookieId(): MetadataResult {
   const properties = getProperties();
   return useMetadata(properties.cookie.metadataKey);
 }
+
+export function getApiKey(): string {
+  return getProperties().apiKey;
+}
