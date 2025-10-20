@@ -5,6 +5,7 @@
   "scripts": {
     "clean": "taco-scripts clean --verbose && rm -rf ../log",
     "build": "npx tailwindcss -i app/globals.css -o ./app/generated/output.css && taco-scripts build --verbose --log-level debug",
+    "build": "npm run update-version && tailwindcss -i app/globals.css -o ./app/generated/output.css && taco-scripts build --verbose --log-level debug",
     "prod:build": "npm run build && cd .. && yes 1 | taco pack --verbose --force",
     "start": "taco-scripts start --debug --verbose --log-level debug",
     "dev": "npm run clean && npm run build && npm run start",
@@ -12,7 +13,8 @@
     "exec": "cd .. && taco run Desktop -V 2024.2",
     "tableau": "npm run clean && npm run build && npm run pack && npm run exec",
     "test": "jest --colors",
-    "test:watch": "jest --watchAll --colors"
+    "test:watch": "jest --watchAll --colors",
+    "update-version": "node scripts/update-version.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
