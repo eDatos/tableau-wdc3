@@ -47,6 +47,7 @@ export function useHeaderUrl(i18nAppName: string): MetadataResult {
   const parameters = {
     ...properties.endpoint.layout.metadataKey.header.parameters,
     appName: i18nAppName ?? properties.endpoint.layout.metadataKey.header.parameters.appName,
+    apiKey: getApiKey(),
   };
 
   return useMetadata(properties.endpoint.layout.metadataKey.header.key, parameters);
