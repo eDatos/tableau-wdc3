@@ -1,4 +1,4 @@
-import React from "react";
+import React, { ReactElement, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { CaretSortIcon } from "@radix-ui/react-icons";
@@ -37,7 +37,7 @@ type FormValues = {
   dataProcessingOptions: DatasetProcessingOptions;
 };
 
-export default function Datasets(): React.ReactElement {
+export default function Datasets(): ReactElement {
   const { t } = useTranslation();
   const { isConnectorSubmitting, isConnectorInitializing, handleConnectorSubmit } = useConnector<DatasetData>();
 
@@ -111,12 +111,16 @@ export default function Datasets(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get operations: ${response.statusText}`);
       }
-      const json = (await response.json()) as Operations;
-      form.setValue("selectedOperationUrn", json.operation?.[0].urn);
-      return json;
+      return (await response.json()) as Operations;
     },
     enabled: !!operationsEndpoint,
   });
+
+  useEffect(() => {
+    if (operations?.operation?.[0]?.urn && !selectedOperationUrn) {
+      form.setValue("selectedOperationUrn", operations.operation[0].urn);
+    }
+  }, [operations, selectedOperationUrn, form]);
 
   const { data: datasetsEndpoint } = useStatisticalResourcesExternalUrl();
   const { status: datasetsStatus, data: datasets } = useQuery({
@@ -127,23 +131,32 @@ export default function Datasets(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get datasets: ${response.statusText}`);
       }
-      const json = (await response.json()) as Datasets;
-      form.setValue("selectedDatasetUrl", json.dataset?.[0].selfLink.href);
-      return json;
+      return (await response.json()) as Datasets;
     },
     enabled: !!selectedOperationUrn && !!datasetsEndpoint,
   });
+
+  useEffect(() => {
+    if (datasets?.dataset?.[0]?.selfLink?.href && !selectedDatasetUrl) {
+      form.setValue("selectedDatasetUrl", datasets.dataset[0].selfLink.href);
+    }
+  }, [datasets, selectedDatasetUrl, form]);
 
   const { status: languagesStatus, data: langs } = useQuery({
     queryKey: ["langs", selectedDatasetUrl],
     queryFn: async (): Promise<string[]> => {
       const dataset = await (await fetch(selectedDatasetUrl + ".json?fields=-data")).json();
       const languagesList = dataset.metadata.languages.resource.map((resource) => resource.id.toLowerCase());
-      form.setValue("dataProcessingOptions.lang", languagesList[0]);
       return languagesList;
     },
     enabled: !!selectedDatasetUrl,
   });
+
+  useEffect(() => {
+    if (langs?.[0]) {
+      form.setValue("dataProcessingOptions.lang", langs[0]);
+    }
+  }, [langs, form]);
 
   return (
     <Form {...form}>

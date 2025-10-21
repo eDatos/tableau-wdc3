@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { ReactElement, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { CaretSortIcon, ChevronDownIcon } from "@radix-ui/react-icons";
@@ -31,7 +31,7 @@ type FormValues = {
   dataProcessingOptions: CodelistProcessingOptions;
 };
 
-export default function Codelists(): React.ReactElement {
+export default function Codelists(): ReactElement {
   const { t } = useTranslation();
   const { isConnectorSubmitting, isConnectorInitializing, handleConnectorSubmit } = useConnector<CodelistData>();
 
@@ -89,12 +89,16 @@ export default function Codelists(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get variable families: ${response.statusText}`);
       }
-      const json = (await response.json()) as VariableFamilies;
-      form.setValue("selectedVariableFamilyId", json.variableFamily?.[0].id);
-      return json;
+      return (await response.json()) as VariableFamilies;
     },
     enabled: !!srmEndpoint,
   });
+
+  useEffect(() => {
+    if (variableFamilies?.variableFamily?.[0]?.id && !selectedVariableFamilyId) {
+      form.setValue("selectedVariableFamilyId", variableFamilies.variableFamily[0].id);
+    }
+  }, [variableFamilies, selectedVariableFamilyId, form]);
 
   function parseVariablesEndpoint(srmEndpoint: string) {
     const url = new URL(srmEndpoint);
@@ -112,12 +116,16 @@ export default function Codelists(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get variables: ${response.statusText}`);
       }
-      const json = (await response.json()) as Variables;
-      form.setValue("selectedVariableUrn", json.variable?.[0].urn);
-      return json;
+      return (await response.json()) as Variables;
     },
     enabled: !!selectedVariableFamilyId && !!srmEndpoint,
   });
+
+  useEffect(() => {
+    if (variables?.variable?.[0]?.urn && !selectedVariableUrn) {
+      form.setValue("selectedVariableUrn", variables.variable[0].urn);
+    }
+  }, [variables, selectedVariableUrn, form]);
 
   function parseCodelistsEndpoint(srmEndpoint: string) {
     const url = new URL(srmEndpoint);
@@ -136,12 +144,16 @@ export default function Codelists(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get codelists: ${response.statusText}`);
       }
-      const json = (await response.json()) as Codelists;
-      form.setValue("selectedCodelistUrl", json.codelist?.[0].selfLink.href);
-      return json;
+      return (await response.json()) as Codelists;
     },
     enabled: !!selectedVariableUrn && !!srmEndpoint,
   });
+
+  useEffect(() => {
+    if (codelists?.codelist?.[0]?.selfLink?.href && !selectedCodelistUrl) {
+      form.setValue("selectedCodelistUrl", codelists.codelist[0].selfLink.href);
+    }
+  }, [codelists, selectedCodelistUrl, form]);
 
   useEffect(() => {
     if (codelists && codelists.total >= 2) {

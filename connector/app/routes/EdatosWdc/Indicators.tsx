@@ -1,4 +1,4 @@
-import React from "react";
+import React, { ReactElement, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { CaretSortIcon } from "@radix-ui/react-icons";
@@ -37,7 +37,7 @@ type FormValues = {
   dataProcessingOptions: IndicatorProcessingOptions;
 };
 
-export default function Indicators(): React.ReactElement {
+export default function Indicators(): ReactElement {
   const { t } = useTranslation();
   const { isConnectorSubmitting, isConnectorInitializing, handleConnectorSubmit } = useConnector<IndicatorData>();
 
@@ -60,6 +60,7 @@ export default function Indicators(): React.ReactElement {
 
   const fetchMethod = form.watch("fetchMethod");
   const selectedSubjectCode = form.watch("selectedSubjectCode");
+  const selectedIndicatorUrl = form.watch("selectedIndicatorUrl");
 
   const currentLang = i18n.language;
 
@@ -103,12 +104,16 @@ export default function Indicators(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get subjects: ${response.statusText}`);
       }
-      const json = (await response.json()) as Subjects;
-      form.setValue("selectedSubjectCode", json.items[0].code);
-      return json;
+      return (await response.json()) as Subjects;
     },
     enabled: !!indicatorsEndpoint,
   });
+
+  useEffect(() => {
+    if (subjects?.items?.[0]?.code && !selectedSubjectCode) {
+      form.setValue("selectedSubjectCode", subjects.items[0].code);
+    }
+  }, [subjects, selectedSubjectCode, form]);
 
   const { status: indicatorStatus, data: indicators } = useQuery({
     queryKey: ["indicators", selectedSubjectCode, indicatorsEndpoint],
@@ -118,12 +123,16 @@ export default function Indicators(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get indicators: ${response.statusText}`);
       }
-      const json = (await response.json()) as Indicators;
-      form.setValue("selectedIndicatorUrl", json.items[0].selfLink);
-      return json;
+      return (await response.json()) as Indicators;
     },
     enabled: !!selectedSubjectCode && !!indicatorsEndpoint,
   });
+
+  useEffect(() => {
+    if (indicators?.items?.[0]?.selfLink && !selectedIndicatorUrl) {
+      form.setValue("selectedIndicatorUrl", indicators.items[0].selfLink);
+    }
+  }, [indicators, selectedIndicatorUrl, form]);
 
   return (
     <Form {...form}>
