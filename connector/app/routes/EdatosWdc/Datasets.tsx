@@ -342,8 +342,12 @@ export default function Datasets(): React.ReactElement {
         </FormSection>
         <Button
           type="submit"
-          loading={datasetsStatus === "pending" || isConnectorInitializing || isConnectorSubmitting}
-          disabled={datasetsStatus === "pending"}
+          loading={
+            (datasetsStatus === "pending" && fetchMethod === "selector") ||
+            isConnectorInitializing ||
+            isConnectorSubmitting
+          }
+          disabled={datasetsStatus === "pending" && fetchMethod === "selector"}
           variant="accent"
         >
           <SaveIcon />
