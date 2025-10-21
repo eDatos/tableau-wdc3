@@ -27,6 +27,7 @@ import { Input } from "@app/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@app/components/ui/radio-group";
 import useConnector from "@app/hooks/useConnector";
 import { useStatisticalOperationsExternalUrl, useStatisticalResourcesExternalUrl } from "@app/hooks/useMetadata";
+import i18n from "@app/i18n/i18n";
 
 type FormValues = {
   fetchMethod: "selector" | "url";
@@ -61,6 +62,8 @@ export default function Datasets(): React.ReactElement {
   const selectedOperationUrn = form.watch("selectedOperationUrn");
   const selectedDatasetUrl = form.watch("selectedDatasetUrl");
   const dataProcessingOptions = form.watch("dataProcessingOptions");
+
+  const currentLang = i18n.language;
 
   function onSubmit(values: FormValues) {
     handleConnectorSubmit([
@@ -214,7 +217,7 @@ export default function Datasets(): React.ReactElement {
                                   >
                                     {operations?.operation.map((operation) => (
                                       <ComboboxItem key={operation.urn} value={operation.urn}>
-                                        {getLocalisedString(operation.name, "es")}
+                                        {getLocalisedString(operation.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -241,7 +244,7 @@ export default function Datasets(): React.ReactElement {
                                   >
                                     {datasets?.dataset?.map((dataset) => (
                                       <ComboboxItem key={dataset.urn} value={dataset.selfLink.href}>
-                                        {getLocalisedString(dataset.name, "es")}
+                                        {getLocalisedString(dataset.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>

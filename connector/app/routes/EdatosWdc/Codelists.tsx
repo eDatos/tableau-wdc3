@@ -20,6 +20,7 @@ import { RadioGroup, RadioGroupItem } from "@app/components/ui/radio-group";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@app/components/ui/tooltip";
 import useConnector from "@app/hooks/useConnector";
 import { useSrmExternalUrl } from "@app/hooks/useMetadata";
+import i18n from "@app/i18n/i18n";
 
 type FormValues = {
   fetchMethod: "selector" | "url";
@@ -55,6 +56,8 @@ export default function Codelists(): React.ReactElement {
   const selectedVariableUrn = form.watch("selectedVariableUrn");
   const selectedCodelistUrl = form.watch("selectedCodelistUrl");
   const dataProcessingOptions = form.watch("dataProcessingOptions");
+
+  const currentLang = i18n.language;
 
   function onSubmit(values: FormValues) {
     handleConnectorSubmit([
@@ -221,7 +224,7 @@ export default function Codelists(): React.ReactElement {
                                   >
                                     {variableFamilies?.variableFamily.map((variableFamily) => (
                                       <ComboboxItem key={variableFamily.id} value={variableFamily.id}>
-                                        {getLocalisedString(variableFamily.name, "es")}
+                                        {getLocalisedString(variableFamily.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -248,7 +251,7 @@ export default function Codelists(): React.ReactElement {
                                   >
                                     {variables?.variable?.map((variable) => (
                                       <ComboboxItem key={variable.id} value={variable.urn}>
-                                        {getLocalisedString(variable.name, "es")}
+                                        {getLocalisedString(variable.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -275,7 +278,7 @@ export default function Codelists(): React.ReactElement {
                                   >
                                     {codelists?.codelist?.map((codelist) => (
                                       <ComboboxItem key={codelist.urn} value={codelist.selfLink.href}>
-                                        {getLocalisedString(codelist.name, "es")}
+                                        {getLocalisedString(codelist.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -342,7 +345,7 @@ export default function Codelists(): React.ReactElement {
                           .filter((codelist) => codelist.selfLink.href !== selectedCodelistUrl)
                           .map((codelist) => (
                             <ComboboxItem key={codelist.urn} value={codelist.selfLink.href}>
-                              {getLocalisedString(codelist.name, "es")}
+                              {getLocalisedString(codelist.name, currentLang)}
                             </ComboboxItem>
                           ))}
                       </Combobox>

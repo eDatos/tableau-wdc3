@@ -27,6 +27,7 @@ import { Input } from "@app/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@app/components/ui/radio-group";
 import useConnector from "@app/hooks/useConnector";
 import { useIndicatorsExternalUrl } from "@app/hooks/useMetadata";
+import i18n from "@app/i18n/i18n";
 
 type FormValues = {
   fetchMethod: "selector" | "url";
@@ -59,6 +60,8 @@ export default function Indicators(): React.ReactElement {
 
   const fetchMethod = form.watch("fetchMethod");
   const selectedSubjectCode = form.watch("selectedSubjectCode");
+
+  const currentLang = i18n.language;
 
   function onSubmit(values: FormValues) {
     handleConnectorSubmit([
@@ -192,7 +195,7 @@ export default function Indicators(): React.ReactElement {
                                   >
                                     {subjects?.items.map((subject) => (
                                       <ComboboxItem key={subject.code} value={subject.code}>
-                                        {getLocalisedString(subject.title, "es")}
+                                        {getLocalisedString(subject.title, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -219,7 +222,7 @@ export default function Indicators(): React.ReactElement {
                                   >
                                     {indicators?.items?.map((indicator) => (
                                       <ComboboxItem key={indicator.code} value={indicator.selfLink}>
-                                        {getLocalisedString(indicator.title, "es")}
+                                        {getLocalisedString(indicator.title, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
