@@ -204,3 +204,16 @@ simples y no deben usar punto y coma al final de la sentencia para evitar el err
   ```ts
   import { Fetcher, type FetchOptions, FetchUtils, log } from '@tableau/taco-toolkit/handlers'
   ```
+
+## Proceso de release y versionado
+
+Actualmente, en el proyecto tenemos dos lugares donde actualizamos la versión del conector:
+
+- En `pom.xml`
+- En `connector/connector.json`
+
+**La versión que se debe considerar como oficial es la que está en `pom.xml`**, ya que es la que se usa para
+sobrescribir la que figura en `connector.json` que luego se empaqueta en el `.taco` que se distribuye.
+
+Cuando se realiza un `mvn clean install` esta versión se copia automáticamente al fichero `connector.json`, pero es
+posible que esta versión no se vea reflejada después del proceso de release.
