@@ -77,4 +77,15 @@ export default tseslint.config(
       "handler-imports/fix-handler-imports": "warn",
     },
   },
+  {
+    files: ["scripts/**/*.mjs", "scripts/**/*.js"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        process: "readonly",
+        __dirname: "readonly",
+        __filename: "readonly",
+      },
+    },
+  },
 );

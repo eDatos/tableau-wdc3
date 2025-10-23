@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { ReactElement, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { CaretSortIcon, ChevronDownIcon } from "@radix-ui/react-icons";
@@ -20,6 +20,7 @@ import { RadioGroup, RadioGroupItem } from "@app/components/ui/radio-group";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@app/components/ui/tooltip";
 import useConnector from "@app/hooks/useConnector";
 import { useSrmExternalUrl } from "@app/hooks/useMetadata";
+import i18n from "@app/i18n/i18n";
 
 type FormValues = {
   fetchMethod: "selector" | "url";
@@ -30,7 +31,7 @@ type FormValues = {
   dataProcessingOptions: CodelistProcessingOptions;
 };
 
-export default function Codelists(): React.ReactElement {
+export default function Codelists(): ReactElement {
   const { t } = useTranslation();
   const { isConnectorSubmitting, isConnectorInitializing, handleConnectorSubmit } = useConnector<CodelistData>();
 
@@ -55,6 +56,8 @@ export default function Codelists(): React.ReactElement {
   const selectedVariableUrn = form.watch("selectedVariableUrn");
   const selectedCodelistUrl = form.watch("selectedCodelistUrl");
   const dataProcessingOptions = form.watch("dataProcessingOptions");
+
+  const currentLang = i18n.language;
 
   function onSubmit(values: FormValues) {
     handleConnectorSubmit([
@@ -86,12 +89,16 @@ export default function Codelists(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get variable families: ${response.statusText}`);
       }
-      const json = (await response.json()) as VariableFamilies;
-      form.setValue("selectedVariableFamilyId", json.variableFamily?.[0].id);
-      return json;
+      return (await response.json()) as VariableFamilies;
     },
     enabled: !!srmEndpoint,
   });
+
+  useEffect(() => {
+    if (variableFamilies?.variableFamily?.[0]?.id && !selectedVariableFamilyId) {
+      form.setValue("selectedVariableFamilyId", variableFamilies.variableFamily[0].id);
+    }
+  }, [variableFamilies, selectedVariableFamilyId, form]);
 
   function parseVariablesEndpoint(srmEndpoint: string) {
     const url = new URL(srmEndpoint);
@@ -109,12 +116,16 @@ export default function Codelists(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get variables: ${response.statusText}`);
       }
-      const json = (await response.json()) as Variables;
-      form.setValue("selectedVariableUrn", json.variable?.[0].urn);
-      return json;
+      return (await response.json()) as Variables;
     },
     enabled: !!selectedVariableFamilyId && !!srmEndpoint,
   });
+
+  useEffect(() => {
+    if (variables?.variable?.[0]?.urn && !selectedVariableUrn) {
+      form.setValue("selectedVariableUrn", variables.variable[0].urn);
+    }
+  }, [variables, selectedVariableUrn, form]);
 
   function parseCodelistsEndpoint(srmEndpoint: string) {
     const url = new URL(srmEndpoint);
@@ -133,12 +144,16 @@ export default function Codelists(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get codelists: ${response.statusText}`);
       }
-      const json = (await response.json()) as Codelists;
-      form.setValue("selectedCodelistUrl", json.codelist?.[0].selfLink.href);
-      return json;
+      return (await response.json()) as Codelists;
     },
     enabled: !!selectedVariableUrn && !!srmEndpoint,
   });
+
+  useEffect(() => {
+    if (codelists?.codelist?.[0]?.selfLink?.href && !selectedCodelistUrl) {
+      form.setValue("selectedCodelistUrl", codelists.codelist[0].selfLink.href);
+    }
+  }, [codelists, selectedCodelistUrl, form]);
 
   useEffect(() => {
     if (codelists && codelists.total >= 2) {
@@ -221,7 +236,7 @@ export default function Codelists(): React.ReactElement {
                                   >
                                     {variableFamilies?.variableFamily.map((variableFamily) => (
                                       <ComboboxItem key={variableFamily.id} value={variableFamily.id}>
-                                        {getLocalisedString(variableFamily.name, "es")}
+                                        {getLocalisedString(variableFamily.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -248,7 +263,7 @@ export default function Codelists(): React.ReactElement {
                                   >
                                     {variables?.variable?.map((variable) => (
                                       <ComboboxItem key={variable.id} value={variable.urn}>
-                                        {getLocalisedString(variable.name, "es")}
+                                        {getLocalisedString(variable.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -275,7 +290,7 @@ export default function Codelists(): React.ReactElement {
                                   >
                                     {codelists?.codelist?.map((codelist) => (
                                       <ComboboxItem key={codelist.urn} value={codelist.selfLink.href}>
-                                        {getLocalisedString(codelist.name, "es")}
+                                        {getLocalisedString(codelist.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -342,7 +357,7 @@ export default function Codelists(): React.ReactElement {
                           .filter((codelist) => codelist.selfLink.href !== selectedCodelistUrl)
                           .map((codelist) => (
                             <ComboboxItem key={codelist.urn} value={codelist.selfLink.href}>
-                              {getLocalisedString(codelist.name, "es")}
+                              {getLocalisedString(codelist.name, currentLang)}
                             </ComboboxItem>
                           ))}
                       </Combobox>

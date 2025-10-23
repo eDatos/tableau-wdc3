@@ -7,6 +7,7 @@ import { Alert, AlertDescription } from "@app/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@app/components/ui/tabs";
 import { CONNECTION } from "@app/connector";
 import { useFooterUrl, useHeaderUrl, useI18nCookieId } from "@app/hooks/useMetadata";
+import { InstituteContext } from "@app/InstituteContext";
 import Codelists from "@app/routes/EdatosWdc/Codelists";
 import Datasets from "@app/routes/EdatosWdc/Datasets";
 import Indicators from "@app/routes/EdatosWdc/Indicators";
@@ -17,17 +18,25 @@ function updateLangCookieValue(i18nCookieId: string | undefined, lang: string) {
 }
 
 const Home = (): React.JSX.Element => {
-  const isLangInit = React.useRef<boolean>(false);
-
+  const initializedInstitutes = React.useRef<Set<string>>(new Set());
   const { t, i18n } = useTranslation();
   const { data: i18nCookieId } = useI18nCookieId();
+  const { institute, setInstituteLanguage, getInstituteLanguage } = React.useContext(InstituteContext);
 
   function updateLang(lang: string) {
     i18n.changeLanguage(lang).then(() => {
       console.log(`lang changed to ${lang}`);
     });
     updateLangCookieValue(i18nCookieId, lang);
+    setInstituteLanguage(institute, lang);
   }
+
+  React.useEffect(() => {
+    const savedLanguage = getInstituteLanguage(institute);
+    if (savedLanguage) {
+      updateLang(savedLanguage);
+    }
+  }, [institute]);
 
   const { data: headerUrl } = useHeaderUrl(t("general.appName"));
   const {
@@ -41,9 +50,9 @@ const Home = (): React.JSX.Element => {
       const header = document.querySelector("header");
       if (header) {
         header.replaceChildren(document.createRange().createContextualFragment(response.text));
-        if (!isLangInit.current) {
+        if (!initializedInstitutes.current.has(institute)) {
           updateLang(Edatos.i18n.getDefaultLanguage());
-          isLangInit.current = true;
+          initializedInstitutes.current.add(institute);
         }
 
         // language change is controlled manually by this event, since

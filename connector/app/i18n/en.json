@@ -74,5 +74,11 @@
     "zh": "Chinese",
     "fr": "French",
     "de": "German"
+  },
+  "selectInstitute": {
+    "title": "Select your institute",
+    "istac": "Canary Islands",
+    "ibestat": "Balearic Islands",
+    "iestadis": "Community of Madrid"
   }
 }

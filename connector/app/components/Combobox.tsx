@@ -57,14 +57,14 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
     const [selectedValue, setSelectedValue] = React.useState<Value>(propValue || null);
 
     React.useEffect(() => {
+      setSelectedValue(propValue);
+
       const selectedChild = React.Children.toArray(children).find(
-        (child): child is React.ReactElement => React.isValidElement(child) && child.props.value === selectedValue,
+        (child): child is React.ReactElement => React.isValidElement(child) && child.props.value === propValue,
       );
       if (selectedChild) {
-        setSelectedValue(propValue);
         setLabel(selectedChild.props.label || selectedChild.props.children);
-      } else {
-        setSelectedValue(null);
+      } else if (!propValue) {
         setLabel(null);
       }
     }, [propValue, children]);
