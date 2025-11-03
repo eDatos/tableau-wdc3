@@ -1,4 +1,4 @@
-import React from "react";
+import React, { ReactElement, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { CaretSortIcon } from "@radix-ui/react-icons";
@@ -27,6 +27,7 @@ import { Input } from "@app/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@app/components/ui/radio-group";
 import useConnector from "@app/hooks/useConnector";
 import { useStatisticalOperationsExternalUrl, useStatisticalResourcesExternalUrl } from "@app/hooks/useMetadata";
+import i18n from "@app/i18n/i18n";
 
 type FormValues = {
   fetchMethod: "selector" | "url";
@@ -36,7 +37,7 @@ type FormValues = {
   dataProcessingOptions: DatasetProcessingOptions;
 };
 
-export default function Datasets(): React.ReactElement {
+export default function Datasets(): ReactElement {
   const { t } = useTranslation();
   const { isConnectorSubmitting, isConnectorInitializing, handleConnectorSubmit } = useConnector<DatasetData>();
 
@@ -61,6 +62,8 @@ export default function Datasets(): React.ReactElement {
   const selectedOperationUrn = form.watch("selectedOperationUrn");
   const selectedDatasetUrl = form.watch("selectedDatasetUrl");
   const dataProcessingOptions = form.watch("dataProcessingOptions");
+
+  const currentLang = i18n.language;
 
   function onSubmit(values: FormValues) {
     handleConnectorSubmit([
@@ -108,12 +111,16 @@ export default function Datasets(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get operations: ${response.statusText}`);
       }
-      const json = (await response.json()) as Operations;
-      form.setValue("selectedOperationUrn", json.operation?.[0].urn);
-      return json;
+      return (await response.json()) as Operations;
     },
     enabled: !!operationsEndpoint,
   });
+
+  useEffect(() => {
+    if (operations?.operation?.[0]?.urn && !selectedOperationUrn) {
+      form.setValue("selectedOperationUrn", operations.operation[0].urn);
+    }
+  }, [operations, selectedOperationUrn, form]);
 
   const { data: datasetsEndpoint } = useStatisticalResourcesExternalUrl();
   const { status: datasetsStatus, data: datasets } = useQuery({
@@ -124,23 +131,32 @@ export default function Datasets(): React.ReactElement {
       if (!response.ok) {
         throw new Error(`Could not get datasets: ${response.statusText}`);
       }
-      const json = (await response.json()) as Datasets;
-      form.setValue("selectedDatasetUrl", json.dataset?.[0].selfLink.href);
-      return json;
+      return (await response.json()) as Datasets;
     },
     enabled: !!selectedOperationUrn && !!datasetsEndpoint,
   });
+
+  useEffect(() => {
+    if (datasets?.dataset?.[0]?.selfLink?.href && !selectedDatasetUrl) {
+      form.setValue("selectedDatasetUrl", datasets.dataset[0].selfLink.href);
+    }
+  }, [datasets, selectedDatasetUrl, form]);
 
   const { status: languagesStatus, data: langs } = useQuery({
     queryKey: ["langs", selectedDatasetUrl],
     queryFn: async (): Promise<string[]> => {
       const dataset = await (await fetch(selectedDatasetUrl + ".json?fields=-data")).json();
       const languagesList = dataset.metadata.languages.resource.map((resource) => resource.id.toLowerCase());
-      form.setValue("dataProcessingOptions.lang", languagesList[0]);
       return languagesList;
     },
     enabled: !!selectedDatasetUrl,
   });
+
+  useEffect(() => {
+    if (langs?.[0]) {
+      form.setValue("dataProcessingOptions.lang", langs[0]);
+    }
+  }, [langs, form]);
 
   return (
     <Form {...form}>
@@ -214,7 +230,7 @@ export default function Datasets(): React.ReactElement {
                                   >
                                     {operations?.operation.map((operation) => (
                                       <ComboboxItem key={operation.urn} value={operation.urn}>
-                                        {getLocalisedString(operation.name, "es")}
+                                        {getLocalisedString(operation.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -241,7 +257,7 @@ export default function Datasets(): React.ReactElement {
                                   >
                                     {datasets?.dataset?.map((dataset) => (
                                       <ComboboxItem key={dataset.urn} value={dataset.selfLink.href}>
-                                        {getLocalisedString(dataset.name, "es")}
+                                        {getLocalisedString(dataset.name, currentLang)}
                                       </ComboboxItem>
                                     ))}
                                   </Combobox>
@@ -342,8 +358,12 @@ export default function Datasets(): React.ReactElement {
         </FormSection>
         <Button
           type="submit"
-          loading={datasetsStatus === "pending" || isConnectorInitializing || isConnectorSubmitting}
-          disabled={datasetsStatus === "pending"}
+          loading={
+            (datasetsStatus === "pending" && fetchMethod === "selector") ||
+            isConnectorInitializing ||
+            isConnectorSubmitting
+          }
+          disabled={datasetsStatus === "pending" && fetchMethod === "selector"}
           variant="accent"
         >
           <SaveIcon />

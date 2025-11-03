@@ -74,5 +74,11 @@
     "zh": "Chino",
     "fr": "Francés",
     "de": "Alemán"
+  },
+  "selectInstitute": {
+    "title": "Selecciona tu instituto",
+    "istac": "Canarias",
+    "ibestat": "Illes Balears",
+    "iestadis": "Comunidad de Madrid"
   }
 }

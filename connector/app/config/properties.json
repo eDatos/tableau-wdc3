@@ -65,6 +65,7 @@
   "languages": {
     "metadataKey": "metamac.edition.languages"
   },
+  "apiKey": "ZdlVlZLFqN1LkTqRwVXIMg6HmgAFSBk5qbpCcHJOmTaWgulYHG88ajsX9ze6LEnZ",
   "operations": {
     "status": {
       "production": "PRODUCTION"

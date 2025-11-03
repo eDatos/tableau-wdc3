@@ -47,6 +47,7 @@ export function useHeaderUrl(i18nAppName: string): MetadataResult {
   const parameters = {
     ...properties.endpoint.layout.metadataKey.header.parameters,
     appName: i18nAppName ?? properties.endpoint.layout.metadataKey.header.parameters.appName,
+    apiKey: getApiKey(),
   };
 
   return useMetadata(properties.endpoint.layout.metadataKey.header.key, parameters);
@@ -83,4 +84,8 @@ export function useIndicatorsExternalUrl(): MetadataResult {
 export function useI18nCookieId(): MetadataResult {
   const properties = getProperties();
   return useMetadata(properties.cookie.metadataKey);
+}
+
+export function getApiKey(): string {
+  return getProperties().apiKey;
 }

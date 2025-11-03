@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { ReloadIcon } from "@radix-ui/react-icons";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -30,11 +31,12 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, loading = false, children, disabled, variant, asChild = false, ...props }, ref) => {
+    const { t } = useTranslation();
     const Comp = asChild ? Slot : "button";
     return (
       <Comp className={cn(buttonVariants({ variant, className }))} ref={ref} disabled={loading || disabled} {...props}>
         {loading && <ReloadIcon className="mr-2 h-4 w-4 animate-spin" />}
-        <Slottable>{loading ? "Loading..." : children}</Slottable>
+        <Slottable>{loading ? t("messages.loading") : children}</Slottable>
       </Comp>
     );
   },
